@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-white antialiased font-sans;
+    /* Subtle ambient glow at top */
+    background-image: radial-gradient(circle at 50% 0%, #1e1b4b 0%, #000000 40%);
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  /* Exact Card Style from Screenshot */
+  .card-modern {
+    @apply bg-[#0a0a0a] border border-zinc-800 rounded-xl p-6 transition-all duration-300;
+  }
+  
+  .card-modern:hover {
+    @apply border-zinc-600 transform -translate-y-1;
+  }
+
+  /* Gradient Text Utility */
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-600;
+  }
+
+  /* Button Styles */
+  .btn-primary {
+    @apply h-12 px-8 bg-blue-600 hover:bg-blue-500 text-white font-semibold rounded-lg 
+           transition-all flex items-center justify-center gap-2 text-sm;
+  }
+
+  .btn-secondary {
+    @apply h-12 px-8 bg-zinc-900 hover:bg-zinc-800 text-white font-semibold rounded-lg 
+           border border-zinc-800 transition-all flex items-center justify-center gap-2 text-sm;
+  }
+}
